@@ -1,0 +1,261 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private learner profile, target language preferences, and cumulative practice statistics.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "description": "Firebase Auth UID of the learner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "description": "Learner display name.",
+          "maxLength": 100
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "description": "Selected target language code.",
+          "enum": ["ru", "es", "fr", "ja", "de", "it", "zh", "ko", "pt"],
+          "maxLength": 10
+        },
+        "nativeLanguage": {
+          "type": "string",
+          "description": "Learner native language name.",
+          "maxLength": 40
+        },
+        "cefrLevel": {
+          "type": "string",
+          "description": "Self-selected CEFR proficiency level.",
+          "enum": ["A1", "A2", "B1", "B2", "C1"],
+          "maxLength": 4
+        },
+        "totalSessions": {
+          "type": "number",
+          "description": "Total completed practice sessions."
+        },
+        "totalMinutes": {
+          "type": "number",
+          "description": "Total minutes practiced."
+        },
+        "currentStreak": {
+          "type": "number",
+          "description": "Consecutive days practiced."
+        },
+        "lastPracticeDate": {
+          "type": "string",
+          "description": "ISO calendar date (YYYY-MM-DD) of last session or empty string.",
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when profile was last updated."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "preferredLanguage",
+        "nativeLanguage",
+        "cefrLevel",
+        "totalSessions",
+        "totalMinutes",
+        "currentStreak",
+        "lastPracticeDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PracticeSession": {
+      "title": "PracticeSession",
+      "description": "Completed conversational practice session with AI debrief and transcript summary.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "UID of the learner who completed this session.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "languageCode": {
+          "type": "string",
+          "enum": ["ru", "es", "fr", "ja", "de", "it", "zh", "ko", "pt"],
+          "maxLength": 10
+        },
+        "languageName": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "cefrLevel": {
+          "type": "string",
+          "enum": ["A1", "A2", "B1", "B2", "C1"],
+          "maxLength": 4
+        },
+        "scenarioId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "scenarioTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "partnerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["voice", "text"],
+          "maxLength": 10
+        },
+        "durationSeconds": {
+          "type": "number"
+        },
+        "turnCount": {
+          "type": "number"
+        },
+        "summaryHeadline": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "strengths": {
+          "type": "array",
+          "description": "Up to 5 coaching strengths."
+        },
+        "focusAreas": {
+          "type": "array",
+          "description": "Up to 5 coaching focus areas."
+        },
+        "nextStep": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "transcriptPreview": {
+          "type": "array",
+          "description": "Up to 30 compact lines from the conversation transcript."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["completed"],
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "languageCode",
+        "languageName",
+        "cefrLevel",
+        "scenarioId",
+        "scenarioTitle",
+        "partnerName",
+        "mode",
+        "durationSeconds",
+        "turnCount",
+        "summaryHeadline",
+        "strengths",
+        "focusAreas",
+        "nextStep",
+        "transcriptPreview",
+        "status",
+        "createdAt"
+      ]
+    },
+    "VocabularyItem": {
+      "title": "VocabularyItem",
+      "description": "Saved word or conversational phrase in the learner's personal vocabulary notebook.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "languageCode": {
+          "type": "string",
+          "enum": ["ru", "es", "fr", "ja", "de", "it", "zh", "ko", "pt"],
+          "maxLength": 10
+        },
+        "term": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "phonetic": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "translation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "example": {
+          "type": "string",
+          "maxLength": 320
+        },
+        "mastery": {
+          "type": "string",
+          "enum": ["new", "learning", "mastered"],
+          "maxLength": 16
+        },
+        "reviewCount": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "languageCode",
+        "term",
+        "phonetic",
+        "translation",
+        "example",
+        "mastery",
+        "reviewCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Learner profile and aggregate practice statistics isolated per user."
+    },
+    "/users/{userId}/sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/PracticeSession" },
+      "description": "Completed practice sessions owned by the parent user."
+    },
+    "/users/{userId}/vocabulary/{vocabId}": {
+      "schema": { "$ref": "#/entities/VocabularyItem" },
+      "description": "Saved vocabulary notebook entries owned by the parent user."
+    }
+  }
+}

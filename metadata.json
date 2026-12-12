@@ -1,0 +1,6 @@
+{
+  "name": "Parlo",
+  "description": "Real-time conversational AI language practice studio with live voice dialogue, instant grammar coaching, and a personal vocabulary notebook.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
